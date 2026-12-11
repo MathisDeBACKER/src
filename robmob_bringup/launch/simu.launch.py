@@ -14,6 +14,9 @@ def generate_launch_description():
 
     rviz_launch = os.path.join(get_package_share_directory('robmob_bringup'), 'launch', 'rviz.launch.py')
 
+    teleop_launch = os.path.join(get_package_share_directory('my_teleop_joy'), 'launch', 'teleop.launch.py')
+
+
 
     # Lance successivement les differents chemins en allant automatiquement chercher les sources
     return LaunchDescription([
@@ -23,4 +26,6 @@ def generate_launch_description():
         launch_arguments={'use_sim_time': 'true', 'use_rviz': 'false'}.items(),),
 
         IncludeLaunchDescription(PythonLaunchDescriptionSource(rviz_launch)),
+
+        IncludeLaunchDescription(PythonLaunchDescriptionSource(teleop_launch)),
     ])
